@@ -1,0 +1,14 @@
+// Cloudflare Workers deploy settings. Cloudflare runs `npm run build` and then
+// `npx wrangler deploy`, which publishes the dist/ folder as static files.
+{
+  // Must match the Worker's name in the Cloudflare dashboard, or a new Worker is created.
+  "name": "guara-tickets",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Any address that doesn't exist gets dist/404.html with status 404 (it used to be a blank page).
+    "not_found_handling": "404-page",
+    // /taxas redirects to /taxas/, matching the canonical URLs.
+    "html_handling": "auto-trailing-slash"
+  }
+}

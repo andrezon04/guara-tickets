@@ -1,10 +1,10 @@
-/* Guará Tickets — folha de estilo única.
-   Ordem: tokens, base, componentes, seções da home, páginas internas, responsivo. */
+/* Guará Tickets — the site's single stylesheet.
+   Order: tokens, base, components, home page sections, inner pages, responsive. */
 
 /* ---------- Tokens ---------- */
 :root {
   --yellow: #ffe052;
-  --pale: #fff4bd;  /* fundo suave do topo: o amarelo forte fica só para botões e destaques */
+  --pale: #fff4bd;  /* soft background for the top: the strong yellow is only for buttons and highlights */
   --ink: #171717;
   --paper: #fffdf5;
   --red: #c33529;
@@ -36,12 +36,12 @@ a, button, input, summary, label { touch-action: manipulation; }
 .skip-link { position: absolute; left: 12px; top: -80px; z-index: 50; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 6px; font-weight: 700; }
 .skip-link:focus { top: 12px; }
 
-/* ---------- Botão ---------- */
+/* ---------- Button ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 22px; background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 8px; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; }
 .btn-yellow { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
 .wa-icon { flex: none; }
 
-/* ---------- Cabeçalho ---------- */
+/* ---------- Header ---------- */
 header { background: var(--pale); border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
 .wordmark { display: inline-block; padding-block: 13px; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; text-decoration: none; white-space: nowrap; }
@@ -61,11 +61,11 @@ header { background: var(--pale); border-bottom: 1px solid var(--line); }
 .mobile-menu nav a:hover, .mobile-menu nav a:focus-visible { background: var(--yellow); }
 
 /* ---------- Hero ---------- */
-/* O selo "Pago no Pix" passa da borda do tíquete; corta o excesso para não criar rolagem lateral no celular.
-   hidden vem antes como reserva para navegadores sem suporte a clip. */
+/* The "Pago no Pix" stamp sticks out of the ticket; clip the overflow so phones get no sideways scrolling.
+   hidden comes first as a fallback for browsers without clip support. */
 .hero { background: var(--pale); overflow-x: hidden; overflow-x: clip; }
-/* Ordem no HTML: texto, tíquete, fatos. No celular fica nessa ordem (simulador logo após o título);
-   no desktop o tíquete ocupa a coluna da direita inteira. */
+/* HTML order: text, ticket, facts. Phones keep that order (simulator right after the title);
+   on desktop the ticket takes the whole right column. */
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, 440px); grid-template-areas: "copy ticket" "facts ticket"; column-gap: 64px; padding-block: 72px 88px; }
 .hero-copy { grid-area: copy; align-self: end; }
 .hero-facts { grid-area: facts; align-self: start; }
@@ -77,7 +77,7 @@ header { background: var(--pale); border-bottom: 1px solid var(--line); }
 .facts li { display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: baseline; }
 .facts li::before { content: ""; width: 10px; height: 10px; background: var(--ink); border-radius: 2px; transform: translateY(-1px) rotate(45deg); }
 
-/* ---------- Tíquete do simulador ---------- */
+/* ---------- Simulator ticket ---------- */
 .ticket { --notch: var(--pale); position: relative; background: var(--ink); color: #fff; border-radius: 18px; box-shadow: 10px 12px 0 #1717171f; }
 .ticket :focus-visible { outline-color: var(--yellow); }
 .ticket-body { padding: 28px 28px 24px; }
@@ -122,14 +122,14 @@ header { background: var(--pale); border-bottom: 1px solid var(--line); }
 
 .stamp { position: absolute; top: -26px; right: -20px; display: grid; place-content: center; width: 98px; height: 98px; background: var(--red); color: #fff; border: 4px solid var(--yellow); border-radius: 50%; transform: rotate(-12deg); text-align: center; font-size: 15px; font-weight: 900; line-height: 1.15; }
 
-/* ---------- Seções ---------- */
+/* ---------- Sections ---------- */
 .section { padding-block: 88px; }
 .section-rule { border-top: 1px solid var(--line); }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 36px; }
 .section-head p { max-width: 26em; color: var(--muted); }
 .section-head a, .more a { font-weight: 700; text-underline-offset: 4px; }
 
-/* Taxas */
+/* Rates */
 .rate-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
 .rate-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; }
 .rate-card p { margin-top: 6px; font-size: 15px; color: var(--muted); }
@@ -149,13 +149,13 @@ header { background: var(--pale); border-bottom: 1px solid var(--line); }
 .rate-table tr:last-child td { background: var(--yellow); }
 .conditions { margin-top: 24px; padding-left: 16px; border-left: 3px solid var(--red); max-width: 60em; font-size: 15px; color: var(--muted); }
 
-/* Como funciona */
+/* How it works */
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .steps li { counter-increment: step; padding-top: 20px; border-top: 3px solid var(--ink); }
 .steps li::before { content: counter(step); display: block; margin-bottom: 14px; font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
 .steps p { margin-top: 8px; color: var(--muted); }
 
-/* Dúvidas */
+/* FAQ */
 .faq-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 56px; align-items: start; }
 details:not(.mobile-menu) { border-bottom: 1px solid var(--line); }
 details:not(.mobile-menu):first-of-type { border-top: 1px solid var(--line); }
@@ -168,7 +168,7 @@ details > p { padding: 0 0 20px; max-width: 62ch; color: var(--muted); }
 .more a { display: inline-flex; align-items: center; min-height: 44px; }
 
 
-/* Contato */
+/* Contact */
 .contact { background: var(--pale); border-top: 1px solid var(--line); padding-block: 72px; }
 .contact-grid { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .contact p { margin-top: 8px; color: var(--muted); }
@@ -176,7 +176,7 @@ details > p { padding: 0 0 20px; max-width: 62ch; color: var(--muted); }
 .phone { padding-block: 6px; font-size: clamp(30px, 3.4vw, 40px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; }
 .phone:hover { text-decoration: underline; text-underline-offset: 6px; }
 
-/* Rodapé */
+/* Footer */
 footer { background: var(--ink); color: #fff; padding-block: 40px; }
 footer :focus-visible { outline-color: var(--yellow); }
 .footer-grid { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -187,10 +187,10 @@ footer :focus-visible { outline-color: var(--yellow); }
 .site-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-underline-offset: 4px; }
 .footer-legal { margin-top: 12px; font-size: 14px; color: var(--on-ink-muted); }
 
-/* Botão fixo do celular: só aparece no celular e depois que o topo da página saiu da tela */
+/* Fixed mobile button: shown only on phones, once the top of the page has scrolled away */
 .mobile-contact { display: none; }
 
-/* ---------- Páginas internas ---------- */
+/* ---------- Inner pages ---------- */
 .page-hero { background: var(--pale); padding-block: 36px 52px; }
 .page-hero h1 { max-width: 20em; font-size: clamp(31px, 4vw, 48px); overflow-wrap: break-word; }
 .breadcrumb { display: flex; align-items: baseline; gap: 10px; margin-bottom: 22px; font-size: 15px; }
@@ -221,7 +221,7 @@ footer :focus-visible { outline-color: var(--yellow); }
 .sim-band { background: var(--pale); padding-block: 64px 72px; overflow-x: hidden; overflow-x: clip; }
 .sim-band .ticket { max-width: 460px; margin-inline: auto; }
 
-/* ---------- Movimento ---------- */
+/* ---------- Motion ---------- */
 @media (hover: hover) and (pointer: fine) {
   .btn { transition: transform 0.16s, box-shadow 0.16s; }
   .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #17171755; }
@@ -236,7 +236,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .btn { transition: none; }
 }
 
-/* ---------- Responsivo ---------- */
+/* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "ticket" "facts"; row-gap: 40px; padding-block: 44px 64px; }
   .facts { margin-top: 0; }
@@ -264,7 +264,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .hero-grid { padding-block: 22px 40px; row-gap: 28px; }
   .lead { margin-top: 8px; font-size: 18px; }
   .seg { margin-top: 14px; }
-  /* As opções já dizem o que é; o rótulo fica só para leitores de tela */
+  /* The options already say what they are; the label stays for screen readers only */
   .seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .amount-label { margin-top: 16px; }
   .ticket-title { font-size: 23px; }
@@ -287,7 +287,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .rate-table td { padding: 14px 20px; }
   .rate-table td:last-child { font-size: 26px; }
   .brands li { width: 64px; height: 40px; }
-  /* Cartões laterais: taxa no canto, logos ocupam a largura toda */
+  /* Side cards: rate in the corner, logos take the full width */
   .rate-side .rate-card { display: block; position: relative; }
   .rate-side .rate-card h3 { padding-right: 96px; }
   .rate-side .rate-big { position: absolute; top: 18px; right: 20px; font-size: 38px; }

@@ -1,0 +1,9 @@
+{
+  "food_and_meal": [
+    { "up_to_brl": 1000, "rate": 17 },
+    { "up_to_brl": 2000, "rate": 16 },
+    { "up_to_brl": null, "rate": 15 }
+  ],
+  "other_benefits": 15,
+  "credit_card": 15
+}

@@ -1,13 +1,13 @@
-// Simulador do tíquete. O cálculo e as taxas vêm de src/lib/taxas.js, o mesmo código
-// que o build usa para mostrar o resultado inicial; aqui fica só a ligação com a página.
-import { money, parseAmount, quote, hintFor } from '../lib/taxas.js';
-import { whatsapp } from '../lib/contato.js';
+// Simulator ticket. The math and the rates come from src/lib/rates.js, the same code the
+// build uses to show the initial result; this file only connects it to the page.
+import { money, parseAmount, quote, hintFor } from '../lib/rates.js';
+import { whatsapp } from '../lib/contact.js';
 
 const $ = id => document.getElementById(id);
 const amount = $('amount');
-if (amount) iniciar();
+if (amount) start();
 
-function iniciar() {
+function start() {
   const radios = [...document.querySelectorAll('input[name="category"]')];
   const tiers = $('tiers');
   const category = () => radios.find(r => r.checked).value;
@@ -44,15 +44,15 @@ function iniciar() {
 
   amount.addEventListener('input', calculate);
   radios.forEach(r => r.addEventListener('change', calculate));
-  // Selecionar tudo ao focar: digitar um novo valor substitui o exemplo, sem precisar apagar.
+  // Select everything on focus, so typing a new value replaces the example without deleting it first.
   amount.addEventListener('focus', () => {
     amount.select();
-    // No celular o teclado cobre metade da tela: sobe o campo para o resultado continuar visível.
+    // On phones the keyboard covers half the screen: scroll the field up so the result stays visible.
     if (!matchMedia('(max-width: 720px)').matches) return;
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(() => document.querySelector('.amount-label').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' }), 250);
   });
-  // "Concluir" no teclado do celular fecha o teclado e formata o valor.
+  // The phone keyboard's "Done" key closes the keyboard and formats the value.
   amount.addEventListener('keydown', e => { if (e.key === 'Enter') amount.blur(); });
   amount.addEventListener('blur', () => {
     const v = parseAmount(amount.value);

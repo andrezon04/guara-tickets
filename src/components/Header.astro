@@ -1,8 +1,8 @@
 ---
-import BotaoWhatsApp from './BotaoWhatsApp.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { menu } from '../data/menu.json';
-import { whatsapp, MENSAGEM_PADRAO } from '../lib/contato.js';
+import { whatsapp, DEFAULT_MESSAGE } from '../lib/contact.js';
 ---
 <header>
   <nav class="wrap nav" aria-label="Navegação principal">
@@ -11,13 +11,13 @@ import { whatsapp, MENSAGEM_PADRAO } from '../lib/contato.js';
       <a href="/taxas/">Taxas</a>
       <a href="/como-funciona/">Como funciona</a>
       <a href="/duvidas/">Dúvidas</a>
-      <BotaoWhatsApp mensagem={MENSAGEM_PADRAO}>WhatsApp</BotaoWhatsApp>
+      <WhatsAppButton message={DEFAULT_MESSAGE}>WhatsApp</WhatsAppButton>
     </div>
-    <a class="nav-wa" href={whatsapp(MENSAGEM_PADRAO)} target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><WhatsAppIcon /></a>
+    <a class="nav-wa" href={whatsapp(DEFAULT_MESSAGE)} target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><WhatsAppIcon /></a>
     <details class="mobile-menu">
       <summary>Menu</summary>
       <nav aria-label="Navegação pelo site">
-        {menu.map(item => <a href={item.href}>{item.titulo}</a>)}
+        {menu.map(item => <a href={item.href}>{item.title}</a>)}
       </nav>
     </details>
   </nav>

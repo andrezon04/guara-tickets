@@ -1,26 +1,27 @@
 ---
-// Seção "Taxas" da home, repetida na página /taxas/. Os números saem de data/taxas.json.
-import { FAIXAS, OUTROS, CREDITO, money } from '../lib/taxas.js';
+// "Taxas" section of the home page, also shown on /taxas/. The numbers come from data/rates.json.
+import { TIERS, OTHER_RATE, CREDIT_RATE, money } from '../lib/rates.js';
 
 // "Até R$ 1.000,00", "R$ 1.000,01 a R$ 2.000,00", "Acima de R$ 2.000,00".
-const faixa = (f, i) => {
-  if (i === 0) return 'Até ' + money(f.max);
-  const anterior = FAIXAS[i - 1].max;
-  return f.max === Infinity ? 'Acima de ' + money(anterior) : money(anterior + 1) + ' a ' + money(f.max);
+const tierLabel = (t, i) => {
+  if (i === 0) return 'Até ' + money(t.max);
+  const previous = TIERS[i - 1].max;
+  return t.max === Infinity ? 'Acima de ' + money(previous) : money(previous + 1) + ' a ' + money(t.max);
 };
-const marcas = [
+const brands = [
   { src: '/assets/ticket.svg', alt: 'Ticket', width: 101, height: 32 },
   { src: '/assets/alelo.svg', alt: 'Alelo', width: 142, height: 92 },
   { src: '/assets/vr.png', alt: 'VR', width: 70, height: 53 },
   { src: '/assets/pluxee.svg', alt: 'Pluxee', width: 112, height: 32 },
 ];
-const outrasMarcas = [
+const otherBrands = [
   { src: '/assets/ifood.svg', alt: 'iFood', width: 512, height: 271 },
   { src: '/assets/swile.svg', alt: 'Swile', width: 813, height: 264 },
   { src: '/assets/flash.svg', alt: 'Flash', width: 81, height: 29 },
   { src: '/assets/caju.svg', alt: 'Caju', width: 98, height: 40 },
 ];
-const nomes = lista => lista.map(m => m.alt).join(', ').replace(/, ([^,]*)$/, ' e $1');
+// ["Ticket", "Alelo", "VR"] -> "Ticket, Alelo e VR"
+const listNames = list => list.map(b => b.alt).join(', ').replace(/, ([^,]*)$/, ' e $1');
 ---
 <section class="section" id="taxas">
   <div class="wrap">
@@ -28,27 +29,27 @@ const nomes = lista => lista.map(m => m.alt).join(', ').replace(/, ([^,]*)$/, ' 
     <div class="rate-grid">
       <article class="rate-card rate-main">
         <div class="rate-main-head"><h3>Alimentação e refeição</h3>
-          <ul class="brands" aria-label={'Cartões: ' + nomes(marcas)}>
-            {marcas.map(m => <li><img src={m.src} alt={m.alt} width={m.width} height={m.height} decoding="async" loading="lazy"></li>)}
+          <ul class="brands" aria-label={'Cartões: ' + listNames(brands)}>
+            {brands.map(b => <li><img src={b.src} alt={b.alt} width={b.width} height={b.height} decoding="async" loading="lazy"></li>)}
           </ul>
         </div>
         <table class="rate-table">
           <thead><tr><th scope="col">Valor total</th><th scope="col">Taxa</th></tr></thead>
           <tbody>
-            {FAIXAS.map((f, i) => <tr><td>{faixa(f, i)}</td><td>{f.rate}%</td></tr>)}
+            {TIERS.map((t, i) => <tr><td>{tierLabel(t, i)}</td><td>{t.rate}%</td></tr>)}
           </tbody>
         </table>
       </article>
       <div class="rate-side">
         <article class="rate-card">
           <div><h3>Outros benefícios</h3>
-            <ul class="brands" aria-label={'Outros cartões: ' + nomes(outrasMarcas)}>
-              {outrasMarcas.map(m => <li><img src={m.src} alt={m.alt} width={m.width} height={m.height} decoding="async" loading="lazy"></li>)}
+            <ul class="brands" aria-label={'Outros cartões: ' + listNames(otherBrands)}>
+              {otherBrands.map(b => <li><img src={b.src} alt={b.alt} width={b.width} height={b.height} decoding="async" loading="lazy"></li>)}
             </ul>
           </div>
-          <strong class="rate-big">{OUTROS}%</strong>
+          <strong class="rate-big">{OTHER_RATE}%</strong>
         </article>
-        <article class="rate-card"><div><h3>Cartão de crédito</h3><p>Passe no crédito e receba {100 - CREDITO}% via Pix.</p></div><strong class="rate-big">{CREDITO}%</strong></article>
+        <article class="rate-card"><div><h3>Cartão de crédito</h3><p>Passe no crédito e receba {100 - CREDIT_RATE}% via Pix.</p></div><strong class="rate-big">{CREDIT_RATE}%</strong></article>
       </div>
     </div>
     <p class="conditions">Taxas para agendamento com no mínimo 3 dias. Sem agendamento ou com motoboy, consulte o valor.</p>

@@ -1,0 +1,14 @@
+---
+// Link that opens WhatsApp, with the icon after the text.
+// message: text already typed into the chat (optional).
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { whatsapp } from '../lib/contact.js';
+
+interface Props {
+  class?: string;
+  id?: string;
+  message?: string;
+}
+const { class: className = 'btn', id, message } = Astro.props;
+---
+<a class={className} id={id} href={whatsapp(message)} target="_blank" rel="noopener"><slot /> <WhatsAppIcon /></a>

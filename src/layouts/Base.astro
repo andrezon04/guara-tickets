@@ -1,21 +1,21 @@
 ---
-// Moldura de todas as páginas: <head> com SEO, cabeçalho, rodapé e botão fixo do celular.
+// Frame shared by every page: <head> with SEO, header, footer and the fixed mobile button.
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
-import { MENSAGEM_PADRAO, telefoneExibicao } from '../lib/contato.js';
-import { grafo } from '../lib/schema.js';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { DEFAULT_MESSAGE, phoneDisplay } from '../lib/contact.js';
+import { pageSchema } from '../lib/schema.js';
 
 interface Props {
   title: string;
   description: string;
-  // Páginas que não devem aparecer no Google, como a 404.
+  // Pages that must stay out of Google, such as the 404 page.
   noindex?: boolean;
 }
 const { title, description, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const imagem = new URL('/assets/compartilhamento-guara.png', Astro.site).href;
+const image = new URL('/assets/compartilhamento-guara.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -36,17 +36,17 @@ const imagem = new URL('/assets/compartilhamento-guara.png', Astro.site).href;
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={url}>
-  <meta property="og:image" content={imagem}>
+  <meta property="og:image" content={image}>
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content={`Guará Tickets: venda seu VR e vale-alimentação. Simule e receba via Pix em São Paulo. ${telefoneExibicao}.`}>
-  <meta name="twitter:image" content={imagem}>
+  <meta property="og:image:alt" content={`Guará Tickets: venda seu VR e vale-alimentação. Simule e receba via Pix em São Paulo. ${phoneDisplay}.`}>
+  <meta name="twitter:image" content={image}>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}>
-  {!noindex && <script type="application/ld+json" set:html={JSON.stringify(grafo(url, title))} />}
+  {!noindex && <script type="application/ld+json" set:html={JSON.stringify(pageSchema(url, title))} />}
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -55,9 +55,9 @@ const imagem = new URL('/assets/compartilhamento-guara.png', Astro.site).href;
     <slot />
   </main>
   <Footer />
-  <BotaoWhatsApp class="btn mobile-contact" mensagem={MENSAGEM_PADRAO}>Falar no WhatsApp</BotaoWhatsApp>
+  <WhatsAppButton class="btn mobile-contact" message={DEFAULT_MESSAGE}>Falar no WhatsApp</WhatsAppButton>
   <script>
-    import '../scripts/navegacao.js';
+    import '../scripts/navigation.js';
   </script>
 </body>
 </html>

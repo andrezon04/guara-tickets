@@ -1,18 +1,18 @@
 ---
-import { menu, so_no_rodape } from '../data/menu.json';
-import { telefoneLink, telefoneExibicao } from '../lib/contato.js';
+import { menu, footer_only } from '../data/menu.json';
+import { phoneHref, phoneDisplay } from '../lib/contact.js';
 
-// O rodapé lista todas as páginas, menos o Início, mais as que só aparecem aqui.
-const links = [...menu.filter(item => item.href !== '/'), ...so_no_rodape];
-const ano = new Date().getFullYear();
+// The footer lists every page except the home page, plus the pages linked only here.
+const links = [...menu.filter(item => item.href !== '/'), ...footer_only];
+const year = new Date().getFullYear();
 ---
 <footer>
   <div class="wrap footer-grid">
     <a class="wordmark" href="/">Guará Tickets</a>
-    <p>Israel, do Guará Mix · Campo Limpo, São Paulo<br><a href={telefoneLink}>{telefoneExibicao}</a></p>
+    <p>Israel, do Guará Mix · Campo Limpo, São Paulo<br><a href={phoneHref}>{phoneDisplay}</a></p>
   </div>
   <nav class="wrap site-links" aria-label="Informações e páginas do site">
-    {links.map(item => <a href={item.href}>{item.titulo}</a>)}
+    {links.map(item => <a href={item.href}>{item.title}</a>)}
   </nav>
-  <p class="wrap footer-legal">© {ano} Guará Tickets</p>
+  <p class="wrap footer-legal">© {year} Guará Tickets</p>
 </footer>

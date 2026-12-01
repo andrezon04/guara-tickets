@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import Simulador from '../components/Simulador.astro';
-import SecaoTaxas from '../components/SecaoTaxas.astro';
-import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
-import duvidas from '../data/duvidas.json';
-import { telefoneLink, telefoneExibicao } from '../lib/contato.js';
+import Simulator from '../components/Simulator.astro';
+import RatesSection from '../components/RatesSection.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import faq from '../data/faq.json';
+import { phoneHref, phoneDisplay } from '../lib/contact.js';
 
-// A home mostra só as perguntas marcadas com "na_home"; todas ficam em /duvidas/.
-const perguntas = duvidas.filter(d => d.na_home);
+// The home page shows only the questions marked "on_home"; /duvidas/ shows them all.
+const homeQuestions = faq.filter(q => q.on_home);
 ---
 <Base
   title="Vender VR, vale-refeição e alimentação em SP | Guará Tickets"
@@ -19,7 +19,7 @@ const perguntas = duvidas.filter(d => d.na_home);
         <h1>Venda seu VR e vale-alimentação em São Paulo</h1>
         <p class="lead">Simule e receba via Pix.</p>
       </div>
-      <Simulador />
+      <Simulator />
       <ul class="facts hero-facts">
         <li>Pagamento via Pix, no ato</li>
         <li>Agende com no mínimo 3 dias de antecedência</li>
@@ -28,7 +28,7 @@ const perguntas = duvidas.filter(d => d.na_home);
     </div>
   </section>
 
-  <SecaoTaxas />
+  <RatesSection />
 
   <section class="section section-rule" id="como-funciona">
     <div class="wrap">
@@ -45,7 +45,7 @@ const perguntas = duvidas.filter(d => d.na_home);
     <div class="wrap faq-wrap">
       <h2>Dúvidas</h2>
       <div>
-        {perguntas.map(d => <details><summary>{d.pergunta}</summary><p>{d.resposta}</p></details>)}
+        {homeQuestions.map(q => <details><summary>{q.question}</summary><p>{q.answer}</p></details>)}
         <p class="more"><a href="/duvidas/">Ver todas as dúvidas</a></p>
       </div>
     </div>
@@ -55,8 +55,8 @@ const perguntas = duvidas.filter(d => d.na_home);
     <div class="wrap contact-grid">
       <div><h2>Fale com Israel</h2><p>Guará Mix, Jardim Umarizal/Campo Limpo, São Paulo.</p></div>
       <div class="contact-action">
-        <a class="phone" href={telefoneLink}>{telefoneExibicao}</a>
-        <BotaoWhatsApp mensagem="Olá! Gostaria de consultar as taxas e agendar um atendimento.">Conversar no WhatsApp</BotaoWhatsApp>
+        <a class="phone" href={phoneHref}>{phoneDisplay}</a>
+        <WhatsAppButton message="Olá! Gostaria de consultar as taxas e agendar um atendimento.">Conversar no WhatsApp</WhatsAppButton>
       </div>
     </div>
   </section>

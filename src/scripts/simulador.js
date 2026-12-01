@@ -1,45 +1,16 @@
-// Simulador do tíquete. As taxas vêm de data/taxas.json, inseridas pelo build.
-(() => {
-  const WA = 'https://wa.me/5511940240988';
-  const $ = id => document.getElementById(id);
-  const amount = $('amount');
-  if (!amount) return;
+// Simulador do tíquete. O cálculo e as taxas vêm de src/lib/taxas.js, o mesmo código
+// que o build usa para mostrar o resultado inicial; aqui fica só a ligação com a página.
+import { money, parseAmount, quote, hintFor } from '../lib/taxas.js';
+import { whatsapp } from '../lib/contato.js';
 
+const $ = id => document.getElementById(id);
+const amount = $('amount');
+if (amount) iniciar();
+
+function iniciar() {
   const radios = [...document.querySelectorAll('input[name="category"]')];
   const tiers = $('tiers');
-  // O build troca o marcador abaixo pelo conteúdo de data/taxas.json. Para mudar uma taxa, edite aquele arquivo.
-  const TAXAS = __TAXAS__;
-  // Faixas de alimentação/refeição: limite superior em centavos (inclusive) e taxa em %.
-  // No JSON o limite está em reais e a última faixa usa null para "sem limite".
-  const TIERS = TAXAS.alimentacao_refeicao.map(f => ({ max: f.ate_reais === null ? Infinity : f.ate_reais * 100, rate: f.taxa }));
-  const OTHER_RATE = TAXAS.outros_beneficios;
-
-  const money = cents => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const category = () => radios.find(r => r.checked).value;
-
-  // Aceita "2500", "2.500", "2.500,00", "2500,5" e "R$ 2.500,00".
-  function parseAmount(text) {
-    let v = text.trim().replace(/R\$\s*/g, '').replace(/\s/g, '');
-    if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.');
-    else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
-    return /^\d+(\.\d{0,2})?$/.test(v) ? Number(v) : NaN;
-  }
-
-  const tierIndex = cents => TIERS.findIndex(t => cents <= t.max);
-  const rateFor = (cents, type) => (type === 'other' ? OTHER_RATE : TIERS[tierIndex(cents)].rate);
-
-  function quote(cents, type) {
-    const rate = rateFor(cents, type), fee = Math.round(cents * rate / 100);
-    return { gross: cents, fee, net: cents - fee, rate };
-  }
-
-  // Mostra quanto falta para a próxima faixa: é a promessa "junto rende mais" em números.
-  function hintFor(cents, type) {
-    if (type === 'other') return '';
-    const i = tierIndex(cents);
-    if (i === TIERS.length - 1) return 'Você já tem a menor taxa.';
-    return 'Com mais ' + money(TIERS[i].max + 1 - cents) + ', a taxa cai para ' + TIERS[i + 1].rate + '%.';
-  }
 
   function markTier(rate) {
     tiers.querySelectorAll('li').forEach(li => {
@@ -59,7 +30,7 @@
       $('fee').textContent = 'Digite um valor, por exemplo 1.500,00.';
       $('hint').textContent = '';
       markTier(0);
-      $('sim-link').href = WA;
+      $('sim-link').href = whatsapp();
       return;
     }
     const q = quote(Math.round(value * 100), type);
@@ -68,7 +39,7 @@
     $('hint').textContent = hintFor(q.gross, type);
     markTier(type === 'other' ? 0 : q.rate);
     const label = type === 'other' ? 'outros benefícios' : 'alimentação/refeição';
-    $('sim-link').href = WA + '?text=' + encodeURIComponent('Olá! Simulei o valor total de ' + money(q.gross) + ' em cartões de ' + label + ', com taxa estimada de ' + q.rate + '% e recebimento de ' + money(q.net) + '. Gostaria de confirmar as condições e agendar.');
+    $('sim-link').href = whatsapp('Olá! Simulei o valor total de ' + money(q.gross) + ' em cartões de ' + label + ', com taxa estimada de ' + q.rate + '% e recebimento de ' + money(q.net) + '. Gostaria de confirmar as condições e agendar.');
   }
 
   amount.addEventListener('input', calculate);
@@ -89,4 +60,4 @@
     calculate();
   });
   calculate();
-})();
+}

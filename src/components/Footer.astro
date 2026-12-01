@@ -1,0 +1,18 @@
+---
+import { menu, so_no_rodape } from '../data/menu.json';
+import { telefoneLink, telefoneExibicao } from '../lib/contato.js';
+
+// O rodapé lista todas as páginas, menos o Início, mais as que só aparecem aqui.
+const links = [...menu.filter(item => item.href !== '/'), ...so_no_rodape];
+const ano = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap footer-grid">
+    <a class="wordmark" href="/">Guará Tickets</a>
+    <p>Israel, do Guará Mix · Campo Limpo, São Paulo<br><a href={telefoneLink}>{telefoneExibicao}</a></p>
+  </div>
+  <nav class="wrap site-links" aria-label="Informações e páginas do site">
+    {links.map(item => <a href={item.href}>{item.titulo}</a>)}
+  </nav>
+  <p class="wrap footer-legal">© {ano} Guará Tickets</p>
+</footer>

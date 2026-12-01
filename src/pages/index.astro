@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Simulador from '../components/Simulador.astro';
+import SecaoTaxas from '../components/SecaoTaxas.astro';
+import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
+import duvidas from '../data/duvidas.json';
+import { telefoneLink, telefoneExibicao } from '../lib/contato.js';
+
+// A home mostra só as perguntas marcadas com "na_home"; todas ficam em /duvidas/.
+const perguntas = duvidas.filter(d => d.na_home);
+---
+<Base
+  title="Vender VR, vale-refeição e alimentação em SP | Guará Tickets"
+  description="Consulte VR, vale-refeição e vale-alimentação em São Paulo. Confira taxas, simule o valor e agende com Israel no Jardim Umarizal/Campo Limpo."
+>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Venda seu VR e vale-alimentação em São Paulo</h1>
+        <p class="lead">Simule e receba via Pix.</p>
+      </div>
+      <Simulador />
+      <ul class="facts hero-facts">
+        <li>Pagamento via Pix, no ato</li>
+        <li>Agende com no mínimo 3 dias de antecedência</li>
+        <li>Zona sul, centro e zona oeste de SP</li>
+      </ul>
+    </div>
+  </section>
+
+  <SecaoTaxas />
+
+  <section class="section section-rule" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head"><h2>Como funciona</h2></div>
+      <ol class="steps">
+        <li><h3>Chame no WhatsApp</h3><p>Envie a bandeira e o valor.</p></li>
+        <li><h3>Agende</h3><p>Combine local e data com no mínimo 3 dias de antecedência.</p></li>
+        <li><h3>Receba via Pix</h3><p>No ato do atendimento.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-rule" id="duvidas">
+    <div class="wrap faq-wrap">
+      <h2>Dúvidas</h2>
+      <div>
+        {perguntas.map(d => <details><summary>{d.pergunta}</summary><p>{d.resposta}</p></details>)}
+        <p class="more"><a href="/duvidas/">Ver todas as dúvidas</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap contact-grid">
+      <div><h2>Fale com Israel</h2><p>Guará Mix, Jardim Umarizal/Campo Limpo, São Paulo.</p></div>
+      <div class="contact-action">
+        <a class="phone" href={telefoneLink}>{telefoneExibicao}</a>
+        <BotaoWhatsApp mensagem="Olá! Gostaria de consultar as taxas e agendar um atendimento.">Conversar no WhatsApp</BotaoWhatsApp>
+      </div>
+    </div>
+  </section>
+</Base>

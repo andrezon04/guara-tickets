@@ -1,0 +1,17 @@
+{
+  "menu": [
+    { "href": "/", "titulo": "Início" },
+    { "href": "/vender-vr/", "titulo": "VR e cartões" },
+    { "href": "/vale-refeicao/", "titulo": "Vale-refeição" },
+    { "href": "/vale-alimentacao/", "titulo": "Vale-alimentação" },
+    { "href": "/taxas/", "titulo": "Taxas e simulador" },
+    { "href": "/como-funciona/", "titulo": "Como funciona" },
+    { "href": "/atendimento-sao-paulo/", "titulo": "Atendimento em São Paulo" },
+    { "href": "/duvidas/", "titulo": "Dúvidas" },
+    { "href": "/sobre/", "titulo": "Quem atende" }
+  ],
+  "so_no_rodape": [
+    { "href": "/condicoes/", "titulo": "Condições do atendimento" },
+    { "href": "/privacidade/", "titulo": "Privacidade" }
+  ]
+}

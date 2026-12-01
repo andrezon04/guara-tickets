@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   site: 'https://guaratickets.com.br',
+  // MDX: Markdown that can also use components, such as <Rate amount={1500} />.
+  integrations: [mdx()],
   // Pages live at /taxas/, /duvidas/… with the slash, as the published URLs always did.
   trailingSlash: 'always',
   build: {

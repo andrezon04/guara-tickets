@@ -3,11 +3,8 @@ import Base from '../layouts/Base.astro';
 import Simulator from '../components/Simulator.astro';
 import RatesSection from '../components/RatesSection.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import faq from '../data/faq.json';
-import { phoneHref, phoneDisplay } from '../lib/contact.js';
-
-// The home page shows only the questions marked "on_home"; /duvidas/ shows them all.
-const homeQuestions = faq.filter(q => q.on_home);
+import PhoneLink from '../components/PhoneLink.astro';
+import FaqList from '../components/FaqList.astro';
 ---
 <Base
   title="Vender VR, vale-refeição e alimentação em SP | Guará Tickets"
@@ -45,7 +42,8 @@ const homeQuestions = faq.filter(q => q.on_home);
     <div class="wrap faq-wrap">
       <h2>Dúvidas</h2>
       <div>
-        {homeQuestions.map(q => <details><summary>{q.question}</summary><p>{q.answer}</p></details>)}
+        {/* Questions marked "onHome: true" in src/content/faq/; /duvidas/ shows them all. */}
+        <FaqList homeOnly />
         <p class="more"><a href="/duvidas/">Ver todas as dúvidas</a></p>
       </div>
     </div>
@@ -55,7 +53,7 @@ const homeQuestions = faq.filter(q => q.on_home);
     <div class="wrap contact-grid">
       <div><h2>Fale com Israel</h2><p>Guará Mix, Jardim Umarizal/Campo Limpo, São Paulo.</p></div>
       <div class="contact-action">
-        <a class="phone" href={phoneHref}>{phoneDisplay}</a>
+        <PhoneLink class="phone" />
         <WhatsAppButton message="Olá! Gostaria de consultar as taxas e agendar um atendimento.">Conversar no WhatsApp</WhatsAppButton>
       </div>
     </div>

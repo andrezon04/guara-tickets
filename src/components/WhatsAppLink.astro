@@ -1,0 +1,5 @@
+---
+// The phone number as a text link that opens WhatsApp: (11) 94024-0988.
+import { whatsapp, phoneDisplay } from '../lib/contact.js';
+---
+<a href={whatsapp()} target="_blank" rel="noopener">{phoneDisplay}</a>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatesSection from '../components/RatesSection.astro';
+import Simulator from '../components/Simulator.astro';
+import Rate from '../components/mdx/Rate.astro';
+import Fee from '../components/mdx/Fee.astro';
+import Net from '../components/mdx/Net.astro';
+import { TIERS, quote, money } from '../lib/rates.js';
+
+// "17%, 16% e 15%"
+const rateList = TIERS.map(t => t.rate + '%').join(', ').replace(/, ([^,]*)$/, ' e $1');
+// Worked examples in the table, in reais.
+const examples = [1000, 1500, 2500].map(reais => quote(reais * 100, 'food'));
+---
+<Base
+  title="Taxas e simulador de cartões em São Paulo | Guará Tickets"
+  description={`Confira as faixas de ${rateList}, entenda o desconto sobre o valor bruto e simule quanto recebe após a taxa.`}
+>
+  <PageHero
+    heading="Taxas dos cartões e simulador do valor a receber"
+    intro="Confira a tabela anunciada, veja exemplos e faça uma estimativa antes de confirmar o atendimento com Israel."
+    breadcrumb="Taxas e simulador"
+  />
+  <RatesSection />
+  <section class="sim-band"><div class="wrap"><Simulator /></div></section>
+  <section class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Como o desconto é calculado?</h2>
+        <p>Valor líquido = valor bruto − (valor bruto × taxa ÷ 100). Para alimentação e refeição, o total dos cartões define uma única faixa, aplicada a todo o valor informado.</p>
+        <div class="table-scroll">
+          <table class="example-table">
+            <caption>Exemplos para alimentação e refeição</caption>
+            <thead><tr><th scope="col">Valor bruto</th><th scope="col">Taxa</th><th scope="col">Desconto</th><th scope="col">Você recebe</th></tr></thead>
+            <tbody>
+              {examples.map(q => <tr><td>{money(q.gross)}</td><td>{q.rate}%</td><td>{money(q.fee)}</td><td>{money(q.net)}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <h2>O que o simulador não inclui?</h2>
+        <p>O simulador usa as taxas anunciadas com agendamento. Ele não inclui a taxa de motoboy nem uma eventual taxa maior para atendimento sem agendamento. Esses valores são confirmados com Israel.</p>
+        <h2>Exemplo de cartão de crédito</h2>
+        <p>A taxa anunciada nessa modalidade é <Rate of="credit" /> do valor bruto: R$ 1.000,00 passados resultam em <Fee amount={1000} of="credit" /> de desconto e <Net amount={1000} of="credit" /> recebidos. O simulador acima não confirma as condições do cartão de crédito.</p>
+        <p>Leia as <a href="/condicoes/">condições do atendimento</a> e veja <a href="/como-funciona/">como agendar</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

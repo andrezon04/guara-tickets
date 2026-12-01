@@ -1,15 +1,15 @@
 ---
-import { menu, footer_only } from '../data/menu.json';
-import { phoneHref, phoneDisplay } from '../lib/contact.js';
+import PhoneLink from './PhoneLink.astro';
+import { menu, footerOnly } from '../data/menu.json';
 
 // The footer lists every page except the home page, plus the pages linked only here.
-const links = [...menu.filter(item => item.href !== '/'), ...footer_only];
+const links = [...menu.filter(item => item.href !== '/'), ...footerOnly];
 const year = new Date().getFullYear();
 ---
 <footer>
   <div class="wrap footer-grid">
     <a class="wordmark" href="/">Guará Tickets</a>
-    <p>Israel, do Guará Mix · Campo Limpo, São Paulo<br><a href={phoneHref}>{phoneDisplay}</a></p>
+    <p>Israel, do Guará Mix · Campo Limpo, São Paulo<br><PhoneLink /></p>
   </div>
   <nav class="wrap site-links" aria-label="Informações e páginas do site">
     {links.map(item => <a href={item.href}>{item.title}</a>)}

@@ -1,0 +1,13 @@
+---
+// The fee charged on an amount, as text, for use inside MDX content:
+//   <Fee amount={1500} />             -> "R$ 240,00"
+//   <Fee amount={1000} of="credit" /> -> "R$ 150,00"
+import { quote, money } from '../../lib/rates.js';
+
+interface Props {
+  amount: number; // total in reais
+  of?: 'food' | 'other' | 'credit';
+}
+const { amount, of = 'food' } = Astro.props;
+---
+{money(quote(Math.round(amount * 100), of).fee)}

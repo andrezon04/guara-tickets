@@ -1,0 +1,13 @@
+---
+// Every food/meal tier in one sentence, for use inside MDX content:
+//   <TierList /> -> "17% até R$ 1.000,00; 16% de R$ 1.000,01 a R$ 2.000,00; e 15% acima de R$ 2.000,00"
+import { TIERS, money } from '../../lib/rates.js';
+
+const parts = TIERS.map((t, i) => {
+  if (i === 0) return `${t.rate}% até ${money(t.max)}`;
+  const previous = TIERS[i - 1].max;
+  return t.max === Infinity ? `${t.rate}% acima de ${money(previous)}` : `${t.rate}% de ${money(previous + 1)} a ${money(t.max)}`;
+});
+const text = parts.length > 1 ? parts.slice(0, -1).join('; ') + '; e ' + parts.at(-1) : parts[0];
+---
+{text}

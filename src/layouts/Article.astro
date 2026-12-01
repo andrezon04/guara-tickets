@@ -1,0 +1,26 @@
+---
+// Layout of the text pages: page header, the text in the middle and the side panel.
+// Used by the MDX pages, /duvidas/ and the 404 page.
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InfoPanel from '../components/InfoPanel.astro';
+
+interface Props {
+  title: string;       // without " | Guará Tickets", which is added here
+  heading: string;
+  description: string;
+  breadcrumb: string;
+  intro?: string;      // text under the heading; defaults to the description
+  noindex?: boolean;
+}
+const { title, heading, description, breadcrumb, intro = description, noindex } = Astro.props;
+---
+<Base title={`${title} | Guará Tickets`} description={description} noindex={noindex}>
+  <PageHero heading={heading} intro={intro} breadcrumb={breadcrumb} />
+  <section class="page-body">
+    <div class="wrap reading-layout">
+      <div class="prose"><slot /></div>
+      <InfoPanel />
+    </div>
+  </section>
+</Base>

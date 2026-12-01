@@ -1,0 +1,16 @@
+---
+// Top of an inner page: the "Início / ..." trail, the <h1> and a short introduction.
+interface Props {
+  heading: string;
+  intro: string;
+  breadcrumb: string;
+}
+const { heading, intro, breadcrumb } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Caminho da página"><a href="/">Início</a><span aria-hidden="true">/</span><span>{breadcrumb}</span></nav>
+    <h1>{heading}</h1>
+    <p class="intro">{intro}</p>
+  </div>
+</section>

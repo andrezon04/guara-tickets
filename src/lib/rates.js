@@ -7,19 +7,19 @@ import rates from '../data/rates.json';
 // import.meta.env.SSR is false in the browser, so this block never ships in the site's JS.
 if (import.meta.env.SSR) {
   const fail = msg => { throw new Error('src/data/rates.json: ' + msg); };
-  const limits = rates.food_and_meal.map(t => t.up_to_brl);
+  const limits = rates.foodAndMeal.map(t => t.upToBrl);
   const last = limits.at(-1), previous = limits.slice(0, -1);
-  if (last !== null || previous.includes(null)) fail('only the last tier may have "up_to_brl": null.');
+  if (last !== null || previous.includes(null)) fail('only the last tier may have "upToBrl": null.');
   if (previous.some((v, i) => i > 0 && v <= previous[i - 1])) fail('tier limits must increase, with no repeats.');
-  const all = [...rates.food_and_meal.map(t => t.rate), rates.other_benefits, rates.credit_card];
+  const all = [...rates.foodAndMeal.map(t => t.rate), rates.otherBenefits, rates.creditCard];
   for (const r of all) if (!(r > 0 && r < 100)) fail(`rate ${r} must be between 0 and 100.`);
 }
 
 // Food/meal tiers: upper limit in cents (inclusive) and rate in %.
 // The JSON stores the limit in reais, and the last tier uses null for "no limit".
-export const TIERS = rates.food_and_meal.map(t => ({ max: t.up_to_brl === null ? Infinity : t.up_to_brl * 100, rate: t.rate }));
-export const OTHER_RATE = rates.other_benefits;
-export const CREDIT_RATE = rates.credit_card;
+export const TIERS = rates.foodAndMeal.map(t => ({ max: t.upToBrl === null ? Infinity : t.upToBrl * 100, rate: t.rate }));
+export const OTHER_RATE = rates.otherBenefits;
+export const CREDIT_RATE = rates.creditCard;
 
 export const money = cents => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -31,8 +31,13 @@ export function parseAmount(text) {
   return /^\d+(\.\d{0,2})?$/.test(v) ? Number(v) : NaN;
 }
 
-export const tierIndex = cents => TIERS.findIndex(t => cents <= t.max);
-const rateFor = (cents, type) => (type === 'other' ? OTHER_RATE : TIERS[tierIndex(cents)].rate);
+const tierIndex = cents => TIERS.findIndex(t => cents <= t.max);
+// type: 'food' (food/meal tiers), 'other' (other benefits) or 'credit' (credit card).
+const rateFor = (cents, type) => {
+  if (type === 'other') return OTHER_RATE;
+  if (type === 'credit') return CREDIT_RATE;
+  return TIERS[tierIndex(cents)].rate;
+};
 
 export function quote(cents, type) {
   const rate = rateFor(cents, type), fee = Math.round(cents * rate / 100);

@@ -1,0 +1,15 @@
+---
+// The questions from src/content/faq/, in their "order", each one opening on click.
+// homeOnly: show only the questions marked "onHome: true".
+import { getCollection, render } from 'astro:content';
+import { mdxComponents } from '../lib/mdx-components.js';
+
+interface Props {
+  homeOnly?: boolean;
+}
+const { homeOnly = false } = Astro.props;
+const entries = (await getCollection('faq', entry => !homeOnly || entry.data.onHome))
+  .sort((a, b) => a.data.order - b.data.order);
+const questions = await Promise.all(entries.map(async entry => ({ question: entry.data.question, ...(await render(entry)) })));
+---
+{questions.map(({ question, Content }) => <details><summary>{question}</summary><Content components={mdxComponents} /></details>)}

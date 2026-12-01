@@ -10,7 +10,7 @@
     { "href": "/duvidas/", "title": "Dúvidas" },
     { "href": "/sobre/", "title": "Quem atende" }
   ],
-  "footer_only": [
+  "footerOnly": [
     { "href": "/condicoes/", "title": "Condições do atendimento" },
     { "href": "/privacidade/", "title": "Privacidade" }
   ]

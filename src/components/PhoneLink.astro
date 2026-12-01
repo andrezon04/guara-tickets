@@ -1,0 +1,10 @@
+---
+// The phone number as a link that starts a call: (11) 94024-0988.
+import { phoneHref, phoneDisplay } from '../lib/contact.js';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<a class={className} href={phoneHref}>{phoneDisplay}</a>

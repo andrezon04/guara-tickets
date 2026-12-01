@@ -1,0 +1,18 @@
+---
+// A rate as text, for use inside MDX content:
+//   <Rate amount={1500} />           -> "16%"  (food/meal tier for R$ 1.500,00)
+//   <Rate of="other" />              -> "15%"
+//   <Rate of="credit" />             -> "15%"
+//   <Rate of="credit" remaining />   -> "85%"  (what the customer keeps)
+import { quote } from '../../lib/rates.js';
+
+interface Props {
+  amount?: number; // total in reais; required for food/meal, whose rate depends on it
+  of?: 'food' | 'other' | 'credit';
+  remaining?: boolean;
+}
+const { amount, of = 'food', remaining = false } = Astro.props;
+if (of === 'food' && amount === undefined) throw new Error('<Rate /> for food/meal needs an amount, e.g. <Rate amount={1500} />');
+const { rate } = quote(Math.round((amount ?? 0) * 100), of);
+---
+{remaining ? 100 - rate : rate}%

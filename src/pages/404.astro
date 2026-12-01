@@ -1,0 +1,15 @@
+---
+// Shown for any address that doesn't exist (Cloudflare serves it with not_found_handling).
+import Article from '../layouts/Article.astro';
+---
+<Article
+  title="Página não encontrada"
+  heading="Página não encontrada"
+  description="Este endereço não corresponde a uma página do site."
+  intro="O endereço pode ter mudado. Use os links abaixo para continuar sua consulta."
+  breadcrumb="Página não encontrada"
+  noindex
+>
+  <h2>Continue pelo site</h2>
+  <nav class="related-links" aria-label="Páginas principais"><a href="/">Voltar ao início</a><a href="/taxas/">Ver taxas e simular</a><a href="/duvidas/">Ver dúvidas</a></nav>
+</Article>

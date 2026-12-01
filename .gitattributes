@@ -1,0 +1,5 @@
+# Store and check out text files with LF on every system, so Windows checkouts
+# match what the build writes and git status shows only real changes.
+* text=auto eol=lf
+*.png binary
+*.ico binary
